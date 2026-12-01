@@ -1,16 +1,20 @@
+[competitive-and-journey.md](https://github.com/user-attachments/files/35673304/competitive-and-journey.md)
 # Competitive Analysis & Journey Map
-
-> **Module 2 · Lab 2 — ★ Deliverable 2.** Repo file `02-discovery/competitive-and-journey.md` — part of your submission.
-> Do the lab in the **Module 2 · Exercise 2 Guide** (linked from the Module 2 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Competitive Analysis & Journey Map** slide of your Module 6 final deck. Builds on your `ai-synthesis.md` and your Module 1 `problem-hook.md`.
-
 ## Responses
+- **Role, who are you solving for? (the specific user segment or profile):** Delivery driver
+- **Goal, what is this user ultimately trying to achieve?:** Complete each stop and keep moving through the route without losing time to the app or calling dispatch.
+- **Friction, the main barrier (moment of misery) stopping them from succeeding:** Marking a stop delivered takes three taps across three screens, so the driver gives up and texts the dispatcher instead.
+- **External tools, the outside platforms or tools the user is forced to use:** Whatsapp, text messages
+- **The process, the 3 to 5 manual steps the user takes to get the job done:** The driver completes the stop.
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+They try to mark it delivered in RouteLogic.
+
+They encounter a three-screen, three-tap process.
+
+They give up on the in-app flow.
+They text the dispatcher to report the delivery.
+- **Core frustration, the exact moment the process feels most “broken”:** The process feels most broken when the driver needs to confirm a delivery but finds that a routine, time-sensitive action takes three taps across three screens—so messaging the dispatcher feels easier than using the app
+- **The evidence, a specific quote or behavior from the research that proves this:** Marking a stop delivered requires three taps across three screens; drivers report texting dispatch instead.
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://iweof-my.sharepoint.com/:u:/g/personal/ramprasath_venkatramani_ingka_ikea_com/IQBJ3xMsXPbFR50Ph3gkWp3eAbAMkmYesxSXZ91wNLkrIwM
+
+
