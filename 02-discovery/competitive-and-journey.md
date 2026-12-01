@@ -15,6 +15,7 @@ They give up on the in-app flow.
 They text the dispatcher to report the delivery.
 - **Core frustration, the exact moment the process feels most “broken”:** The process feels most broken when the driver needs to confirm a delivery but finds that a routine, time-sensitive action takes three taps across three screens—so messaging the dispatcher feels easier than using the app
 - **The evidence, a specific quote or behavior from the research that proves this:** Marking a stop delivered requires three taps across three screens; drivers report texting dispatch instead.
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://iweof-my.sharepoint.com/:u:/g/personal/ramprasath_venkatramani_ingka_ikea_com/IQBJ3xMsXPbFR50Ph3gkWp3eAbAMkmYesxSXZ91wNLkrIwM
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/781f6cb7-bb4a-4756-a429-66b3a9119cb9" />
+
 
 
