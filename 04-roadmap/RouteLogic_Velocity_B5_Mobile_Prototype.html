@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RouteLogic Velocity | Mobile stop confirmation</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#14243a;font:16px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:24px 16px}header,.panel{padding:20px;border-radius:14px}header{background:#123044;color:#fff}h1,h2,p{margin:0 0 9px}.kicker{color:#9be4d6;font-size:.82rem;font-weight:800;letter-spacing:.07em}h1{font-size:clamp(1.55rem,5vw,2.25rem)}.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}.panel{background:white;border:1px solid #ced8e2;min-width:0}.steps{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none}.steps li{border-top:4px solid #bdcad6;padding-top:6px;overflow-wrap:anywhere}.steps small{display:block;color:#44586e}.steps [aria-current=step]{border-color:#087563;font-weight:800}.steps .done{border-color:#4c8c7e}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{min-height:44px;padding:8px 12px;border:1px solid #879cb0;border-radius:8px;background:white;color:#14243a;font:inherit;font-weight:650;cursor:pointer}button.primary{background:#086657;color:white;border-color:#086657}button:disabled{opacity:.58;cursor:not-allowed}:focus-visible{outline:3px solid #2563a8;outline-offset:3px}label.proof{display:flex;gap:8px;align-items:center;min-height:44px}.notice{background:#e6f4ef;border-radius:8px;padding:12px}.muted,small{color:#44586e}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.tools button{font-size:.88rem}fieldset{border:0;padding:0;margin:0 0 10px}legend{font-weight:700}.mode{display:flex;gap:12px;flex-wrap:wrap}[hidden]{display:none!important}@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:14px}}
+
+
+/* Mobile-first reading order and controls; workflow and validation stay unchanged. */
+main{max-width:640px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+header{padding:16px;border-radius:16px}.kicker{margin-bottom:4px}h1{font-size:clamp(1.45rem,5vw,2.05rem);line-height:1.14;margin-bottom:5px}.grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}.panel{padding:14px}.panel h2{font-size:1.22rem;line-height:1.25}.steps{margin:6px 0 16px;gap:8px}.steps li{font-size:.88rem}.steps small{font-size:.75rem}.actions{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:1;display:flex;flex-wrap:nowrap;gap:8px;margin:12px -5px 4px;padding:8px 5px;background:#fff}.actions:has(>button:not([hidden])){border-top:1px solid #e3eaf0}.actions:not(:has(>button:not([hidden]))){display:none}.actions button{min-height:52px}.actions .primary{flex:1}.actions #back{min-width:72px}.proof{min-height:52px!important;border:1px solid #a9bac8;border-radius:10px;padding:10px;margin-bottom:6px}.proof input{width:22px;height:22px;flex:0 0 22px;accent-color:#086657}.tools{gap:5px;margin-top:6px}.tools button{min-height:44px;font-size:.8rem;padding:7px 9px}.compare{margin-bottom:8px;color:#44586e}.compare summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-size:.88rem;font-weight:700}.compare fieldset{padding:6px 0}.mode label{min-height:44px;display:flex;align-items:center;gap:5px}.notice{padding:10px}.panel aside p,aside p{margin:8px 0 0}h2[tabindex]{scroll-margin-block:12px}.muted,small{overflow-wrap:anywhere}
+</style></head><body><main><header><p class="kicker">ROUTELOGIC VELOCITY · B5</p><h1>Driver stop confirmation</h1><div>Last-mile driver demo · Stop 04</div></header><div class="grid"><section class="panel" aria-labelledby="screen-title"><details class="compare"><summary>Compare with current flow</summary><fieldset><legend>Choose a flow</legend><div class="mode"><label><input type="radio" name="mode" value="b5" checked> B5 indicator</label><label><input type="radio" name="mode" value="current"> Current flow</label></div><small>Switching flows restarts the demo. Only the indicator changes.</small></fieldset></details><ol class="steps" aria-label="Confirmation progress" id="steps"><li>Review<small></small></li><li>Proof<small></small></li><li>Confirm<small></small></li></ol><h2 id="screen-title" tabindex="-1">Review completed stop</h2><p id="description"></p><div id="proof-panel" hidden><label class="proof"><input id="proof" type="checkbox" aria-describedby="proof-hint"> Attach sample proof of delivery</label><p id="proof-hint" aria-live="polite"></p></div><div class="actions" aria-label="Stop confirmation actions"><button type="button" id="back" hidden>Back</button><button type="button" id="next" class="primary">Continue</button></div><p id="outcome" class="notice" role="status" hidden></p><div class="tools" aria-label="Demo controls"><button type="button" id="text">Simulate texting dispatch</button><button type="button" id="reset">Restart demo</button></div></section><aside class="panel" aria-label="Simulated dispatch"><h2>Dispatch view</h2><div class="notice" role="status"><strong id="status">Open</strong><div id="detail">Delivery not yet recorded.</div></div><p><small>One demo stop. No real messages are sent and no data is saved.</small></p></aside></div><noscript>Enable JavaScript to use this prototype.</noscript></main><script>
+(function(){'use strict';
+const by=id=>document.getElementById(id);
+const steps=['Review completed stop','Add required proof','Confirm delivery'];
+const initial=()=>({step:0,proof:false,delivered:false,texted:false});
+let state=initial(),mode='b5';
+function transition(s,event){
+ if(event==='reset')return initial();
+ if(s.delivered||s.texted)return s;
+ if(event==='text')return {...s,texted:true};
+ if(event==='proofOn'||event==='proofOff')return s.step===1?{...s,proof:event==='proofOn'}:s;
+ if(event==='back')return s.step>0?{...s,step:s.step-1}:s;
+ if(event==='next'&&s.step===0)return {...s,step:1};
+ if(event==='next'&&s.proof&&s.step===1)return {...s,step:2};
+ if(event==='next'&&s.proof&&s.step===2)return {...s,delivered:true};
+ return s;
+}
+function project(s){return {labels:steps.map((_,i)=>s.delivered||i<s.step?'Completed':i===s.step?'Current':'Remaining'),status:s.delivered?'Delivered':'Open',canAdvance:!s.delivered&&!s.texted&&(s.step===0||s.proof)};}
+function render(focus){
+ const v=project(state), stopped=state.delivered||state.texted;
+ by('steps').hidden=mode!=='b5';
+ Array.from(by('steps').children).forEach((item,i)=>{const status=v.labels[i];item.querySelector('small').textContent=status;item.classList.toggle('done',status==='Completed');if(status==='Current')item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');});
+ by('screen-title').textContent=steps[state.step];
+ by('description').textContent=['You’ve finished the drop-off. Review demo stop 04 to begin.','This stop requires proof of delivery.','Required sample proof is attached.'][state.step];
+ by('proof-panel').hidden=state.step!==1;
+ by('proof').checked=state.proof;by('proof').disabled=stopped;
+ by('proof-hint').textContent=state.proof?'Sample proof attached.':'Attach proof to continue.';
+ by('next').hidden=stopped;by('next').disabled=!v.canAdvance;by('next').textContent=state.step===2?'Mark delivered':'Continue';
+ by('back').hidden=stopped||state.step===0;by('text').hidden=stopped;
+ by('outcome').hidden=!stopped;by('outcome').textContent=state.delivered?'Delivery recorded. You can move on to the next stop.':state.texted?'Text simulated. The stop remains open in RouteLogic.':'';
+ by('status').textContent=v.status;by('detail').textContent=state.delivered?'Driver confirmation and required proof are on record.':state.texted?'Text simulated outside RouteLogic.':'Delivery not yet recorded.';
+ if(focus)by('screen-title').focus();
+}
+function send(e,focus){state=transition(state,e);render(focus);}
+by('next').addEventListener('click',()=>send('next',true));by('back').addEventListener('click',()=>send('back',true));by('reset').addEventListener('click',()=>send('reset',true));by('proof').addEventListener('change',()=>send(by('proof').checked?'proofOn':'proofOff',false));by('text').addEventListener('click',()=>send('text',true));
+document.querySelectorAll('input[name=mode]').forEach(input=>input.addEventListener('change',()=>{if(input.checked){mode=input.value;send('reset',false);}}));render(false);
+}());
+</script></body></html>
