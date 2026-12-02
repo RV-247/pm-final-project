@@ -41,6 +41,6 @@
 
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+| _North-star_ |Delivery-to-dispatch visibility time: Median time from verified delivery to the stop showing as delivered in RouteLogic. |  30% shorter than the existing flow. | Dispatch gets a current fleet view without chasing texts. |
+| _Leading indicator_ | Driver-recorded confirmation rate: Percentage of verified deliveries that drivers mark delivered in RouteLogic before starting the next stop.|  +15 percentage points versus the existing flow.| Shows whether drivers are replacing the texting workaround. |
+| _Guardrail_ |Proof-of-delivery completeness: Percentage of delivered stops requiring proof that have valid proof on record.  | No decline versus the existing flow. | Ensures faster confirmation doesn’t weaken an enterprise requirement. |
