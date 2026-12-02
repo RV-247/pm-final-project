@@ -40,3 +40,6 @@
 - **B6 Driver Alert Notifications**, Reaches the right persona, but route-change and compliance alerts don’t help drivers close a stop.
 - **B8 Fleet Analytics Manager View**, Gives managers a view of recorded activity without making it easier for drivers to record it.
 - **B9 Compliance Audit Trail Export**, Exports what’s already recorded; it neither improves confirmation nor ensures required proof is captured.
+
+
+https://iweof-my.sharepoint.com/my?id=%2Fpersonal%2Framprasath%5Fvenkatramani%5Fingka%5Fikea%5Fcom%2FDocuments%2FDocuments%2FCopilot%2FCreated%2FRouteLogic%5FVelocity%5FRoadmap%2Ehtml&parent=%2Fpersonal%2Framprasath%5Fvenkatramani%5Fingka%5Fikea%5Fcom%2FDocuments%2FDocuments%2FCopilot%2FCreated&ga=1
